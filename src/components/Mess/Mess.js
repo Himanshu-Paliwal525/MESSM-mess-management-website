@@ -4,27 +4,32 @@ import nonVeg from "../../Images/non-veg.png";
 import call from "../../Images/call.png";
 import location from "../../Images/location.png";
 
-const Mess = ({ props }) => {
-    const { name, mob, nonveg, price, address } = props;
+const Mess = (props) => {
+    const { mess } = props;
+    const { name, mob, nonveg, price, address } = mess;
     return (
         <>
-            <div className="rounded-lg w-72 h-64 px-2 py-2 transition-all duration-300 hover:px-4 hover:py-4 hover:border-[] hover:shadow-md hover:shadow-[#ff3131]">
-                <div className="flex text-xl font-bold justify-between items-center mb-2">
-                    {name}
+            <div className=" hover:bg-neutral-50 hover:shadow-md border rounded-2xl w-72 h-64 pb-4 transition-all duration-300" title={name}>
+                <div className="flex text-xl font-bold justify-between items-center mb-2 py-3 border-b px-4">
+                    <span className="text-ellipsis overflow-hidden text-nowrap">
+                        {name}
+                    </span>
                     <img
                         src={nonveg ? nonVeg : veg}
                         alt={nonveg ? "non-veg" : "veg"}
-                        className="h-9"
+                        className="h-5"
                     />
                 </div>
-                Rs. {price}
-                <p className="mess-p">
-                    <img src={call} className="h-5" alt="" /> +91 {mob}
-                </p>
-                <p className="mess-p">
-                    <img src={location} className="h-5" alt="" />
-                    {address}
-                </p>
+                <div className="px-4 pt-2">
+                    Rs. {price}
+                    <p className="mess-p">
+                        <img src={call} className="h-5" alt="" /> +91 {mob}
+                    </p>
+                    <p className="mess-p">
+                        <img src={location} className="h-5" alt="" />
+                        {address}
+                    </p>
+                </div>
             </div>
         </>
     );

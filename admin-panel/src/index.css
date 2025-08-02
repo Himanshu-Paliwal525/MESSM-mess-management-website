@@ -1,0 +1,11 @@
+@import "tailwindcss";
+
+@theme {
+    --font-caveat: "Caveat Brush", cursive;
+    --font-grotesk: "Host Grotesk", serif;
+    --font-josefin: "Josefin Sans";
+}
+
+button {
+    cursor: pointer;
+}

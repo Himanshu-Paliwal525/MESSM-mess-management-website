@@ -1,56 +1,39 @@
 const { client } = require("../elasticsearch");
+const Mess = require("../Model/MessSchema");
 
 async function fetchMessData(req, res) {
-    const page = req.query.page;
+    const page = parseInt(req.query.page) || 1;
     const filter = req.query.filter;
+
     let queryCondition = {};
+
+    // Convert Elasticsearch queries to Mongoose/MongoDB
     if (filter === "nonveg") {
-        queryCondition = {
-            match: {
-                nonveg: true,
-            },
-        };
+        queryCondition = { nonveg: true };
     } else if (filter === "Budget Friendly") {
-        queryCondition = {
-            range: {
-                price: {
-                    lt: 4000,
-                },
-            },
-        };
+        queryCondition = { price: { $lt: 4000 } };
     } else if (filter === "Premium Meals") {
-        queryCondition = {
-            range: {
-                price: {
-                    gt: 8000,
-                },
-            },
-        };
-    } else {
-        queryCondition = {
-            match_all: {},
-        };
+        queryCondition = { price: { $gt: 8000 } };
     }
-    const allMesses = await client.search({
-        index: "messes",
-        query: queryCondition,
-        from: (page - 1) * 15,
-        size: 15,
-    });
-    const counts = await client.count({
-        index: "messes",
-        query: queryCondition,
-    });
-    res.json({ hits: allMesses.hits.hits, total: counts });
+
+    try {
+        const allMesses = await Mess.find(queryCondition)
+            .skip((page - 1) * 15)
+            .limit(15);
+
+        const counts = await Mess.countDocuments(queryCondition);
+        res.json({ hits: allMesses, total: counts });
+    } catch (error) {
+        console.error("Error fetching mess data:", error);
+        res.status(500).json({ error: "Internal server error" });
+    }
 }
+
 async function fetchMessDetails(req, res) {
     const id = req.params.id;
     try {
-        const messData = await client.get({
-            index: "messes",
-            id,
-        });
-        res.json(messData._source);
+        const messData = await Mess.findOne({ id: Number(id) });
+        res.json(messData);
     } catch (error) {
         console.error("Error fetching mess details:", error);
         res.status(500).json({ error: "Error fetching mess details" });

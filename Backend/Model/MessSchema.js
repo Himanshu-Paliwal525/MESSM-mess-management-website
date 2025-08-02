@@ -1,5 +1,5 @@
 const mongoose = require('mongoose');
-const Mess = new mongoose.model("Mess", {
+const Mess = new mongoose.model("mess", {
     name: { type: String, required: true },
     mob: { type: String, required: true },
     address: { type: String, required: true },
@@ -8,4 +8,4 @@ const Mess = new mongoose.model("Mess", {
     menu: { type: Array, default: null },
 });
 
-export default Mess;
+module.exports = Mess;

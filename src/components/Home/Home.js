@@ -2,8 +2,13 @@ import Banner from "../Banner/Banner";
 import banner2 from "../../Images/Qualityfood.jpg";
 import banner3 from "../../Images/fastfood.jpg";
 import banner4 from "../../Images/Nonveg.jpg";
+import banner1 from "../../Images/banner1.jpg";
 import { Link } from "react-router-dom";
 const Home = () => {
+    const bannerStyle = {
+        background: `url(${banner1}) no-repeat center center`,
+        backgroundSize: "cover",
+    };
     const banner2Style = {
         background: `url(${banner2}) no-repeat center center`,
         backgroundSize: "cover",
@@ -15,6 +20,12 @@ const Home = () => {
     const banner4style = {
         background: `url(${banner4}) no-repeat center center`,
         backgroundSize: "cover",
+    };
+    const banner1content = {
+        background:
+            "linear-gradient(rgba(19, 172, 98, 0.4), rgb(19, 172, 98, 1))",
+        color: "white",
+        textShadow: "0.1px 0.1px 10px black",
     };
     const banner2content = {
         background:
@@ -37,9 +48,10 @@ const Home = () => {
     return (
         <>
             <Link to={"/budget-friendly"} style={{ textDecoration: "none" }}>
+            
                 <Banner
-                    style={null}
-                    bannerContent={null}
+                    style={bannerStyle}
+                    bannerContent={banner1content}
                     header={"BUDGET-FRIENDLY MEALS"}
                     para={
                         "Discover messes with unbeatable prices that won't break the bank. Click to find your affordable dining options today!"

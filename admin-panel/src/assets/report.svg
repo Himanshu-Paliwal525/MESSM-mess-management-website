@@ -1,0 +1,11 @@
+<svg width="800px" height="800px" viewBox="-6 0 24 24" xmlns="http://www.w3.org/2000/svg">
+  <!-- Lighter color and optional stroke for finesse -->
+  <path 
+    d="M14.9 3C14.9 2.448 14.4296 2 13.85 2H4.3V10H13.85C14.4296 10 14.9 9.552 14.9 9V3ZM17 2V10C17 11.105 16.0603 12 14.9 12H2.2V0H14.9C16.0603 0 17 0.895 17 2ZM-0.95 0H0.1V19C0.1 19.552 -0.3704 20 -0.95 20C-1.5296 20 -2 19.552 -2 19V1C-2 0.448 -1.5296 0 -0.95 0Z"
+    fill="#1c274c"          
+    stroke="#1c274c"       
+    stroke-width="0.1"      
+    fill-rule="evenodd"
+    clip-rule="evenodd"
+  />
+</svg>

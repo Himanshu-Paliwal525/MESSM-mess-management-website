@@ -22,7 +22,7 @@ const MessDesc = () => {
             setError(null);
             try {
                 const response = await fetch(
-                    `https://messm-mess-management-website.onrender.com/mess/${id}`
+                    `http://localhost:5000/mess/${id}`
                 );
                 if (!response.ok) throw new Error("Failed to fetch mess details");
                 const messDetails = await response.json();
@@ -42,7 +42,7 @@ const MessDesc = () => {
             setError(null); // Reset error state
             try {
                 const response = await fetch(
-                    `https://messm-mess-management-website.onrender.com/reviews/${id}`
+                    `http://localhost:5000/reviews/${id}`
                 );
                 if (!response.ok) throw new Error("Failed to fetch reviews");
                 const data = await response.json();

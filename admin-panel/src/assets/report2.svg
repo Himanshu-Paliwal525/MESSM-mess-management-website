@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8" standalone="no"?>
+<!-- Uploaded to: SVG Repo, www.svgrepo.com, Generator: SVG Repo Mixer Tools -->
+<svg width="800px" height="800px" viewBox="-5 0 45 42" version="1.1" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink">
+             
+    <!-- <path d="M10 10 L20 10 L20 20 L10 20" stroke-width="1.5" fill="none" stroke="red"/> -->
+    <path d="M5 8 L5 42" stroke-width="3" fill="none" stroke="black"/>
+    <rect x='10' y='9.5' width="27" height="17" stroke="black" rx='1.1' ry='1.1' stroke-width="3" fill="none"/>
+</svg>

@@ -12,7 +12,7 @@ app.use(express.json());
 app.use(cors());
 const port = process.env.PORT || 5000;
 
-const mongoURI = process.env.MONGODB_URI;
+const mongoURI = "mongodb://localhost:27017/mess-m";
 mongoose
     .connect(mongoURI)
     .then(() => console.log("MongoDB connected"))

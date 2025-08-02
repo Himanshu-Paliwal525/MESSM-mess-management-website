@@ -16,7 +16,7 @@ const Navbar = () => {
     const handleSearch = async () => {
         if (searchTerm.trim() !== "") {
             const response = await fetch(
-                `https://messm-mess-management-website.onrender.com/search?messname=${searchTerm}`
+                `http://localhost:5000/search?messname=${searchTerm}`
             );
             if (!response.ok) {
                 throw new Error("Failed to fetch search results.");

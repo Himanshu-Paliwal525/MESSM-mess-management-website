@@ -16,13 +16,14 @@ const AllMess = ({ filter }) => {
             setError(null);
             try {
                 const response = await fetch(
-                    `https://messm-mess-management-website.onrender.com/all-mess?page=${currPage}&filter=${filter}`
+                    `http://localhost:5000/all-mess?page=${currPage}&filter=${filter}`
                 );
                 if (!response.ok) {
                     throw new Error("Failed to fetch data");
                 }
                 const fetchedData = await response.json();
-                setTotalMessCount(fetchedData.total.count);
+                
+                setTotalMessCount(fetchedData.total);
                 setAllMessData(fetchedData.hits);
             } catch (err) {
                 setError(err.message);
@@ -34,8 +35,8 @@ const AllMess = ({ filter }) => {
     }, [currPage, filter]);
 
     const mess = allMessData.map((mess) => {
-        const id = mess._id;
-        mess = mess._source;
+        const id = mess.id;
+        // mess = mess._source;
         return (
             <div key={id} className="m-2 flex justify-center">
                 <Link
@@ -43,9 +44,9 @@ const AllMess = ({ filter }) => {
                     onClick={() => {
                         window.scrollTo(0, 0);
                     }}
-                    className="border-2 hover:bg-slate-100 rounded"
+                    className=" rounded"
                 >
-                    <Mess key={id} props={mess} />
+                    <Mess key={id} mess={mess} />
                 </Link>
             </div>
         );
@@ -67,7 +68,7 @@ const AllMess = ({ filter }) => {
             <div className="flex justify-center gap-20 my-16">
                 {currPage > 1 && (
                     <button
-                        className="bg-[#ff3131] text-white px-4 py-1 shadow-sm rounded-lg hover:shadow-black hover:shadow-md shadow-black font-poppins"
+                        className="bg-[#ff3131] text-white pr-3 pl-5 py-1 shadow-sm rounded-lg rounded-bl-[40px] hover:shadow-black hover:shadow-md shadow-black font-poppins"
                         onClick={() => {
                             setCurrPage((prev) => prev - 1);
                             window.scrollTo(0, 0);
@@ -79,7 +80,7 @@ const AllMess = ({ filter }) => {
 
                 {currPage * 15 < totalMessCount && (
                     <button
-                        className="bg-[#ff3131] text-white px-4 py-1 shadow-sm rounded-lg hover:shadow-black hover:shadow-md shadow-black font-poppins"
+                        className="bg-[#ff3131] text-white pl-3 pr-5 py-1 shadow-sm rounded-lg rounded-br-[40px] hover:shadow-black hover:shadow-md shadow-black font-poppins"
                         onClick={() => {
                             setCurrPage((prev) => prev + 1);
                             window.scrollTo(0, 0);
